@@ -55,15 +55,29 @@
     .email-form{display:flex;max-width:430px;margin:auto;gap:8px}.email-form input{min-width:0;flex:1;padding:13px 15px;border:1px solid #d9d7ec;border-radius:10px;background:#fff;font:inherit}
     footer{padding:30px 0;color:#7a8090;font-size:13px}.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:22px}
     #toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#202331;color:#fff;padding:12px 18px;border-radius:11px;opacity:0;pointer-events:none;transition:.25s;z-index:20;font-size:14px}#toast.show{opacity:1;transform:translate(-50%,0)}
-    @media(max-width:760px){.navlinks{display:none}.hero{padding:48px 0 30px}.hero-grid{grid-template-columns:1fr}.hero-art{min-height:330px}.halo{width:280px;height:280px}.phone{transform:rotate(7deg) scale(.88)}.float-one{left:0}.float-two{right:0}.products{grid-template-columns:1fr 1fr}.section-head{align-items:start;flex-direction:column}.banner{padding:28px;align-items:flex-start;flex-direction:column}}
-    @media(max-width:500px){.wrap{width:min(100% - 28px,1160px)}h1{letter-spacing:-2px}.products,.features{grid-template-columns:1fr}.product-visual{height:200px}.email-form{flex-direction:column}.email-form button{width:100%}.section-head h2{font-size:29px}}
+    .owner-card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px;display:grid;grid-template-columns:300px 1fr;gap:36px;align-items:center}
+    .owner-photo{position:relative}
+    .owner-photo img{display:block;width:100%;height:380px;object-fit:cover;object-position:50% 20%;border-radius:18px;background:#eef0f6}
+    .owner-badge{position:absolute;left:14px;bottom:14px;display:flex;align-items:center;gap:7px;background:#fff;color:var(--ink);padding:8px 13px;border-radius:10px;font-size:12px;font-weight:800;box-shadow:0 10px 24px #20243a26}
+    .owner-badge:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green)}
+    .owner-info h3{font-size:27px;letter-spacing:-.6px;margin:6px 0 2px}
+    .owner-role{color:var(--brand);font-size:14px;font-weight:750;margin:0 0 14px}
+    .owner-bio{color:var(--muted);font-size:14.5px;margin:0 0 18px;max-width:580px}
+    .owner-stats{display:flex;gap:16px 30px;flex-wrap:wrap;padding:15px 0;margin-bottom:18px;border-block:1px solid var(--line)}
+    .owner-stats b{display:block;font-size:22px;letter-spacing:-.5px;line-height:1.25}
+    .owner-stats span{color:var(--muted);font-size:12px;font-weight:600}
+    .owner-contact{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;margin:0;font-size:13.5px;color:#505665}
+    .owner-contact div{display:flex;align-items:flex-start;gap:9px}
+    .owner-contact a:hover{color:var(--brand)}
+    @media(max-width:760px){.navlinks{display:none}.hero{padding:48px 0 30px}.hero-grid{grid-template-columns:1fr}.hero-art{min-height:330px}.halo{width:280px;height:280px}.phone{transform:rotate(7deg) scale(.88)}.float-one{left:0}.float-two{right:0}.products{grid-template-columns:1fr 1fr}.section-head{align-items:start;flex-direction:column}.banner{padding:28px;align-items:flex-start;flex-direction:column}.owner-card{grid-template-columns:1fr;gap:24px}.owner-contact{grid-template-columns:1fr}}
+    @media(max-width:500px){.wrap{width:min(100% - 28px,1160px)}h1{letter-spacing:-2px}.products,.features{grid-template-columns:1fr}.product-visual{height:200px}.email-form{flex-direction:column}.email-form button{width:100%}.section-head h2{font-size:29px}.owner-photo img{height:300px}}
   </style>
 </head>
 <body>
 <header>
   <div class="wrap"><nav>
     <a class="logo" href="#">nova<span>.</span>mobile</a>
-    <div class="navlinks"><a href="#shop">Shop</a><a href="#why-us">Why Nova</a><a href="#offers">Offers</a></div>
+    <div class="navlinks"><a href="#shop">Shop</a><a href="#why-us">Why Nova</a><a href="#offers">Offers</a><a href="#owner">Owner</a></div>
     <button class="cart" onclick="showCart()">Bag (<span id="cartCount">0</span>)</button>
   </nav></div>
 </header>
@@ -119,6 +133,36 @@
         <div class="feature"><div class="ico">🛡️</div><h3>Genuine devices</h3><p>Shop with confidence and enjoy authentic products.</p></div>
         <div class="feature"><div class="ico">🚚</div><h3>Delivery you can count on</h3><p>Get your new phone delivered right to your door.</p></div>
         <div class="feature"><div class="ico">💬</div><h3>Here to help</h3><p>Our friendly team is ready to help you choose.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="owner">
+    <div class="wrap">
+      <div class="section-head"><div><div class="eyebrow">The person behind Nova</div><h2>Meet the owner</h2><p>Real people, real accountability.</p></div></div>
+      <!-- Dummy owner profile for demo purposes — replace every detail and the photo before going live -->
+      <div class="owner-card">
+        <div class="owner-photo">
+          <img src="assets/owner.jpg" alt="Portrait of Tanvir Ahmed, founder and owner of Nova Mobile" width="640" height="960" loading="lazy">
+          <div class="owner-badge">Founder &amp; Owner</div>
+        </div>
+        <div class="owner-info">
+          <div class="eyebrow">Owner profile</div>
+          <h3>Tanvir Ahmed</h3>
+          <p class="owner-role">Founder &amp; Owner · Nova Mobile</p>
+          <p class="owner-bio">Tanvir started Nova Mobile in 2016 with a single counter in Dhanmondi and one simple promise: genuine phones, honest prices and advice you can trust. Ten years on, he still personally checks every handset that leaves the shop and loves helping first-time buyers find the right phone.</p>
+          <div class="owner-stats">
+            <div><b>10+</b><span>Years in mobile retail</span></div>
+            <div><b>12,000+</b><span>Happy customers</span></div>
+            <div><b>4.9/5</b><span>Average customer rating</span></div>
+          </div>
+          <div class="owner-contact">
+            <div><span aria-hidden="true">📍</span><span>House 27, Road 7, Dhanmondi, Dhaka 1209, Bangladesh</span></div>
+            <div><span aria-hidden="true">📞</span><a href="tel:+8801712345678">+880 1712-345678</a></div>
+            <div><span aria-hidden="true">✉️</span><a href="mailto:hello@novamobile.example">hello@novamobile.example</a></div>
+            <div><span aria-hidden="true">🕘</span><span>Sat–Thu · 10:00 AM – 8:00 PM</span></div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
